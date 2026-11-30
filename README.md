@@ -1,36 +1,24 @@
-# Գրքերի կատալոգ
+# Գրքերի կատալոգ (Book Catalog)
 
-Простой проект для IntelliJ IDEA: HTML/CSS/JavaScript + Java Spring Boot + MySQL.
+պրոյեկտ,գրքերի ցանկը կառավարելու համար։ Օգտագործված է Java (Spring Boot), MySQL և HTML/CSS/JS
 
-## Запуск в IntelliJ IDEA
+### Ինչպես աշխատացնել
 
-1. Установите MySQL Server и запустите его на `localhost:3306`.
-2. Откройте в IntelliJ IDEA папку `book-catalog` или файл `pom.xml` и дождитесь загрузки Maven-зависимостей.
-3. Если у MySQL заданы имя пользователя или пароль, укажите их в **Run → Edit Configurations → Environment variables**:
-   - `DB_USERNAME=ваш_пользователь`
-   - `DB_PASSWORD=ваш_пароль`
-4. Запустите `BookCatalogApplication` из `src/main/java/com/example/bookcatalog`.
-5. Откройте <http://localhost:8080>.
+1. Միացնել լոկալ MySQL սերվերը (`localhost:3306`)։
+2. Բացել `book-catalog` պապկան (կամ `pom.xml`-ը) IntelliJ IDEA-ով ու սպասել, մինչև Maven-ը քաշի բոլոր ֆայլերը։
+3. Եթե MySQL-ի վրա գաղտնաբառ կա դրված, պետք է ավելացնել կարգավորումներում (**Run → Edit Configurations → Environment variables**).
+   - `DB_USERNAME=ձեր_լոգինը`
+   - `DB_PASSWORD=ձեր_գաղտնաբառը`
+   *(եթե չավելացնեք, դեֆոլտով կմիանա `root`-ով, առանց գաղտնաբառի)*
+4. Աշխատցնել `BookCatalogApplication`-ը և բրաուզերում բացել `http://localhost:8080`։
 
-При старте Spring подключится к базе `book_catalog` и создаст таблицу `books`, если её ещё нет. По умолчанию используются MySQL-пользователь `root` и пустой пароль. Пароль не хранится в проекте.
+Ծրագիրը միացնելուց `book_catalog` բազան ու `books` աղյուսակը ավտոմատ կստեղծվեն։ `database.sql` ֆայլի մեջ էլ մի քանի SQL հարցումների օրինակներ եմ թողել (քոմենթի տակ)։
 
-## Что умеет
+### Ինչ կարող է անել
 
-- Добавлять книги (`INSERT`).
-- Показывать, искать и сортировать записи (`SELECT`, `WHERE`, `ORDER BY`).
-- Группировать список по жанру или автору.
-- Редактировать записи (`UPDATE`).
-- Удалять записи (`DELETE`).
-- Проверять введённые поля на сервере.
+- Ավելացնել, խմբագրել և ջնջել գրքեր э
+- Փնտրել և սորտավորել ցանկը
+- Խմբավորել ըստ հեղինակի կամ ժանրի
+- Սերվերի կողմից ստուգվում են մուտքագրված դաշտերը 
 
-В `database.sql` есть простые примеры SQL. Создание базы и таблицы выполняется при запуске скрипта; примеры запросов оставлены комментариями, чтобы случайно не добавить или удалить данные.
-
-## API для страницы
-
-- `GET /api/books?search=&sortBy=title&groupBy=none`
-- `GET /api/books/{id}`
-- `POST /api/books`
-- `PUT /api/books/{id}`
-- `DELETE /api/books/{id}`
-
-Поля книги: `title`, `author`, `genre`, `year`, `status`. Статус принимает `available` или `borrowed`.
+Գրքի դաշտերն են՝ title, author, ժանր, year և կարգավիճակ(status)
