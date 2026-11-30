@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>Գրքերի կատալոգ</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="main-content" id="catalog">
+      <section class="page-heading">
+        <div><h1>Գրքերի կատալոգ</h1></div>
+        <button class="button button-primary" id="add-book-top" type="button"><span>＋</span> Ավելացնել գիրք</button>
+      </section>
+
+      <section class="stats-grid" aria-label="Կատալոգի ամփոփում">
+        <article class="stat-card"><div><span class="stat-label">Գրքերն ընդամենը</span><strong id="total-count">—</strong></div></article>
+        <article class="stat-card"><div><span class="stat-label">Ժանրեր</span><strong id="genre-count">—</strong></div></article>
+        <article class="stat-card"><div><span class="stat-label">Վերջին թարմացում</span><strong class="small-stat" id="updated-at">—</strong></div></article>
+      </section>
+
+      <section class="panel toolbar-panel">
+        <div class="search-box"><input id="search" type="search" placeholder="Որոնել ըստ վերնագրի կամ հեղինակի" aria-label="Որոնել ըստ վերնագրի կամ հեղինակի"></div>
+        <div class="toolbar-controls">
+          <label class="select-wrap"><span>Դասավորել</span><select id="sort"><option value="title">Ըստ վերնագրի</option><option value="author">Ըստ հեղինակի</option><option value="year">Ըստ հրատարակման տարեթվի</option></select></label>
+          <label class="select-wrap"><span>Խմբավորել</span><select id="group"><option value="none">Առանց խմբավորման</option><option value="genre">Ըստ ժանրի</option><option value="author">Ըստ հեղինակի</option></select></label>
+          <button class="button button-quiet" id="refresh" type="button" aria-label="Թարմացնել կատալոգը">↻</button>
+        </div>
+      </section>
+
+      <section class="panel table-panel">
+        <div class="table-heading"><div><h2>Գրքերի ցանկ</h2><p id="result-count">Կատալոգը բեռնվում է…</p></div></div>
+        <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>ԳԻՐՔ</th><th>ՀԵՂԻՆԱԿ</th><th>ԺԱՆՐ</th><th>ՏԱՐԻ</th><th>ԿԱՐԳԱՎԻՃԱԿ</th><th><span class="sr-only">Գործողություններ</span></th></tr></thead>
+            <tbody id="book-rows"><tr><td colspan="6" class="loading-cell">Տվյալները բեռնվում են…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="book-dialog">
+    <form id="book-form" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">ԳՐՔԵՐԻ ԿԱՏԱԼՈԳ</p><h2 id="dialog-title">Ավելացնել գիրք</h2></div><button class="icon-button" type="button" id="close-dialog" aria-label="Փակել">×</button></div>
+      <input type="hidden" id="book-id">
+      <label>Գրքի վերնագիր<input id="book-title" name="title" required maxlength="160" placeholder="Օրինակ՝ Ալքիմիկոսը"></label>
+      <label>Հեղինակ<input id="book-author" name="author" required maxlength="120" placeholder="Անուն Ազգանուն"></label>
+      <div class="form-row"><label>Ժանր<input id="book-genre" name="genre" required maxlength="80" placeholder="Վեպ"></label><label>Հրատարակման տարեթիվ<input id="book-year" name="year" type="number" min="1" max="2100" required placeholder="2024"></label></div>
+      <label>Կարգավիճակ<select id="book-status" name="status"><option value="available">Առկա է</option><option value="borrowed">Տրված է</option></select></label>
+      <div class="form-error" id="form-error" role="alert" hidden></div>
+      <div class="dialog-actions"><button class="button button-quiet" id="cancel-dialog" type="button">Չեղարկել</button><button class="button button-primary" id="save-book" type="submit">Պահպանել</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog">
+    <form id="delete-form" method="dialog"><div class="dialog-heading"><div><p class="eyebrow">ԳՐՔԵՐԻ ԿԱՏԱԼՈԳ</p><h2>Հեռացնե՞լ գիրքը</h2></div><button class="icon-button" type="button" id="close-delete" aria-label="Փակել">×</button></div><p class="delete-copy">«<span id="delete-book-name"></span>» գիրքը կհեռացվի կատալոգից։</p><div class="form-error" id="delete-error" role="alert" hidden></div><div class="dialog-actions"><button class="button button-quiet" id="cancel-delete" type="button">Չեղարկել</button><button class="button button-danger" type="submit">Հեռացնել</button></div></form>
+  </dialog>
+</body>
+</html>

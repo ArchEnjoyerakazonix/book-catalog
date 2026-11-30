@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS books (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(160) NOT NULL,
+    author VARCHAR(120) NOT NULL,
+    genre VARCHAR(80) NOT NULL,
+    pub_year SMALLINT NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'available'
+);
